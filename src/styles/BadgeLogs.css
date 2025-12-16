@@ -1,0 +1,33 @@
+.badge-logs {
+  background: var(--neon);
+  color: #07120b;
+  padding: 64px 0 120px;
+}
+.badge-panel {
+  display:flex;
+  gap: 16px;
+  align-items: center;
+  background: rgba(7,18,11,0.06);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.badge-left img { width: 84px; height:84px; border-radius:8px; display:block; }
+.badge-right h3 { margin: 0 0 8px; font-family: var(--font-heading); font-size: 22px; }
+.duration { margin-top: 12px; background: rgba(0,0,0,0.03); padding: 8px 12px; border-radius: 8px; display:inline-block; font-weight:700; color: #c20606; }
+.duration span { color:#c20606; font-weight:900; }
+.want { margin-top: 10px; color: rgba(0,0,0,0.5); font-weight:700; }
+
+ 
+.logs-panel { margin-top: 10px; background: rgba(7,18,11,0.06); padding: 18px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.04); }
+.logs-panel h3 { font-family: var(--font-heading); }
+.log { margin-top: 12px; }
+.log-row { padding: 8px 0; border-bottom: 1px dashed rgba(0,0,0,0.03); color: rgba(0,0,0,0.6); }
+.log-row strong { color: rgba(0,0,0,0.6); margin-right: 8px; }
+
+ 
+@media (max-width: 900px) {
+  .badge-panel { flex-direction: column; align-items:flex-start; }
+  .logs-panel { margin-top: 18px; }
+}

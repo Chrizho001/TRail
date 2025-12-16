@@ -1,0 +1,37 @@
+:root{ --neon: #b9ff2a; --neon-600: #9de219; --bg-dark: #07120b; --card-dark: #0b0b0c; --white: #ffffff; --radius: 14px; --transition: 260ms cubic-bezier(.2,.9,.3,1); --shadow-md: 0 18px 48px rgba(0,0,0,0.55); }
+
+ .arena { background: var(--neon);  / gentle diagonal overlay to avoid flat neon  color: var(--bg-dark); padding: 64px 0; position: relative; overflow: hidden; }
+
+ .arena-title { text-align: center; font-family: var(--font-heading, 'Montserrat', sans-serif); font-size: clamp(20px, 4.6vw, 46px); margin: 6px 0 28px; font-weight: 800; color: var(--bg-dark); } .arena-title span { display: block; color: var(--bg-dark); font-weight: 900; margin-top: 6px; }
+
+ .testimonials-wrap { width: 100%; overflow: hidden; position: relative; padding: 12px 0; margin-top: 6px; }
+
+ .testimonials-slider { display: flex; gap: 28px; width: max-content; align-items: center; / the marquee animation  animation: marquee 28s linear infinite; will-change: transform; }
+
+ .testimonials-track { display: flex; gap: 20px; align-items: stretch; }
+
+ .test-card { background: linear-gradient(180deg, rgba(11,11,12,0.94) 0%, rgba(15,15,16,0.95) 100%); color: var(--white); padding: 20px; border-radius: 12px; min-width: 320px; max-width: 420px; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 10px 30px rgba(0,0,0,0.25); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); display: flex; flex-direction: column; gap: 12px; cursor: default; }
+
+  .t-head { display: flex; align-items: center; gap: 10px; font-weight: 900; color: rgba(255,255,255,0.92); } .t-head .arrow { color: var(--neon); font-size: 18px; line-height: 1; transform: translateY(-1px); }
+
+  .t-body { font-family: 'Courier New', Courier, monospace; color: rgba(255,255,255,0.92); font-size: 15px; line-height: 1.6; margin: 0; }
+
+  .test-card:hover, .test-card:focus-within, .test-card:focus { transform: translateY(-8px) scale(1.01); box-shadow: var(--shadow-md); border-color: rgba(0,0,0,0.12); outline: none; }
+
+  .testimonials-wrap:hover .testimonials-slider, .testimonials-wrap:focus-within .testimonials-slider { animation-play-state: paused; }
+
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .testimonials-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent 15%, transparent 85%, rgba(255,255,255,0.02)); }
+
+  @media (max-width: 880px) { .testimonials-slider { animation: none; flex-direction: column; gap: 18px; width: 100%; } .testimonials-track { flex-direction: column; gap: 18px; } .test-card { min-width: auto; width: 100%; } .arena-title { text-align: left; font-size: clamp(20px,6vw,34px); } .arena { padding: 32px 0; } }
+
+  .test-card:focus { outline: 3px solid rgba(185,255,42,0.12); outline-offset: 6px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } } .testimonials-slider { animation-name: marquee, fadeUp; animation-duration: 28s, 560ms; animation-timing-function: linear, cubic-bezier(.2,.9,.3,1); animation-iteration-count: infinite, 1; }
+
+  .test-card .arrow { transition: transform 360ms var(--transition), text-shadow 360ms var(--transition); } .test-card:hover .arrow, .test-card:focus .arrow { transform: translateY(-2px) rotate(-8deg) scale(1.05); text-shadow: 0 6px 20px rgba(185,255,42,0.12); }
+
+  .test-card, .testimonials-wrap, .testimonials-slider { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }

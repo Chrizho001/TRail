@@ -1,0 +1,13 @@
+:root{
+  --bg: #070708;
+  --panel: #0f0f10;
+  --neon: #b9ff2a;  
+  --neon-dark: #9de219;
+  --accent: #9af33a;
+  --muted: #bdbdbd;
+  --white: #ffffff;
+  --card-dark: #0b0b0c;
+  --glass: rgba(255,255,255,0.02);
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Work Sans', sans-serif;
+}
